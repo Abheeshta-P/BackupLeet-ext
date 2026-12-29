@@ -61,6 +61,14 @@ After one completed export, new accepted submissions are pushed automatically.
 - Problem statements belong to LeetCode. Think before publishing them.
 - Only leetcode.com is supported (not leetcode.cn).
 
+## Screenshots
+
+| Connect GitHub | Export History and Auto-push |
+| :---: | :---: |
+| <img alt="BackupLeet settings page for connecting a GitHub repository" src="https://github.com/user-attachments/assets/9740a16d-4d6f-4ce5-9cb4-d668df92dcc0" /> | <img alt="BackupLeet export finished, with recent auto-push activity" src="https://github.com/user-attachments/assets/b2dca31e-f505-465d-b6ee-09ffec9ac05e" /> |
+| Use a token limited to one repository | New accepted submissions are pushed automatically |
+
+
 ## Development
 Run the tests with `npm test`. They need Node.js and use a fake GitHub.
 
