@@ -11,13 +11,14 @@ const form = $("#settings");
 const allow = () => api.permissions.request({ origins: ["https://leetcode.com/*", "https://api.github.com/*"] });
 
 async function show() {
-  const { config, autoPush, history = [] } = await api.storage.local.get(["config", "autoPush", "history"]);
+  const { config, autoPush, statements, history = [] } = await api.storage.local.get(["config", "autoPush", "statements", "history"]);
   if (config) {
     form.repo.value = config.repo;
     form.token.value = config.token;
     form.email.value = config.email;
   }
   $("#auto").checked = autoPush !== false;
+  $("#statements").checked = statements === true;
   renderHistory(history);
   await api.action.setBadgeText({ text: "" });
 }
@@ -53,6 +54,7 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
+$("#statements").addEventListener("change", (e) => api.storage.local.set({ statements: e.target.checked }));
 $("#auto").addEventListener("change", (e) => api.storage.local.set({ autoPush: e.target.checked }));
 
 async function leetcodeTab() {
@@ -110,7 +112,7 @@ $("#export").addEventListener("click", async () => {
     const items = plan(list, { latestOnly: $("#latestOnly").checked });
     bar.max = items.length || 1;
     const call = client(config, { log: status, wait: waitUnlessPaused });
-    const pushed = await pushSolutions(call, config, items, {
+    const pushed = await pushSolutions(call, { ...config, statements: $("#statements").checked }, items, {
       shouldStop: () => paused,
       load: async (item) => {
         await sleep(1000); // be gentle with LeetCode

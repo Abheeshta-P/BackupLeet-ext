@@ -9,7 +9,8 @@ const EXT = {
 export const INDEX_PATH = ".backupleet/index.json";
 export const OLD_INDEX_PATH = ".leetsync/index.json"; // used before the rename
 const REPO_URL = "https://github.com/Abheeshta-P/BackupLeet-ext";
-const NOTE = "Problem statements belong to LeetCode and are included for personal reference. Solutions are my own. This repository is not affiliated with LeetCode.";
+const OWN = "Solutions are my own. This repository is not affiliated with LeetCode.";
+const note = (statements) => (statements ? "Problem statements belong to LeetCode and are included for personal reference. " : "") + OWN;
 
 export const folder = (s) => `${String(s.number).padStart(4, "0")}-${s.slug}`.replaceAll(" ", "-");
 export const fileName = (s) => `solution.${EXT[s.lang] ?? s.lang + ".txt"}`;
@@ -29,7 +30,7 @@ export function addToIndex(index, s) {
   return true;
 }
 
-export function problemReadme(s, problem) {
+export function problemReadme(s, problem, statements = false) {
   const rows = Object.entries(problem.solutions).map(([lang, x]) =>
     `| [${lang}](./${x.file}) | ${stat(x.runtime, x.runtimePercentile)} | ${stat(x.memory, x.memoryPercentile)} | ${new Date(x.timestamp * 1000).toISOString().slice(0, 10)} |`);
   return [
@@ -37,14 +38,13 @@ export function problemReadme(s, problem) {
     `**${s.difficulty}** · [LeetCode](https://leetcode.com/problems/${s.slug}/)` +
       (s.tags.length ? ` · ${s.tags.join(", ")}` : ""),
     "| Solution | Runtime | Memory | Solved |\n|---|---|---|---|\n" + rows.join("\n"),
-    "## Problem",
-    s.content || "_Statement not available (premium problem)._",
+    ...(statements ? ["## Problem", s.content || "_Statement not available (premium problem)._"] : []),
     "---",
-    `_${NOTE}_`,
+    `_${note(statements)}_`,
   ].join("\n\n") + "\n";
 }
 
-export function rootReadme(index) {
+export function rootReadme(index, statements = false) {
   const problems = Object.entries(index).sort((a, b) => Number(a[1].number) - Number(b[1].number));
   const count = (d) => problems.filter(([, p]) => p.difficulty === d).length;
   const link = ([slug, p]) => `[${p.title}](./${folder({ number: p.number, slug })}/)`;
@@ -59,5 +59,5 @@ export function rootReadme(index) {
   for (const r of problems) for (const t of r[1].tags) (topics[t] ??= []).push(link(r));
   out += "\n## By topic\n\n";
   out += Object.keys(topics).sort().map((t) => `- **${t}**: ${topics[t].join(", ")}`).join("\n") + "\n";
-  return out + `\n---\n\n_${NOTE}_\n`;
+  return out + `\n---\n\n_${note(statements)}_\n`;
 }

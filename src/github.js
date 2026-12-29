@@ -114,8 +114,8 @@ export async function pushSolutions(call, config, items, { load = (x) => x, onPr
         base_tree: state.tree,
         tree: [
           file(`${dir}/${fileName(s)}`, s.code.endsWith("\n") ? s.code : s.code + "\n"),
-          file(`${dir}/README.md`, problemReadme(s, state.index[s.slug])),
-          file("README.md", rootReadme(state.index)),
+          file(`${dir}/README.md`, problemReadme(s, state.index[s.slug], config.statements)),
+          file("README.md", rootReadme(state.index, config.statements)),
           file(INDEX_PATH, JSON.stringify(state.index, null, 1) + "\n"),
           // A null sha deletes the old index file.
           ...(state.legacy ? [{ path: OLD_INDEX_PATH, mode: "100644", type: "blob", sha: null }] : []),

@@ -13,9 +13,9 @@ async function record(text, ok = true) {
 }
 
 async function push(items, load) {
-  const { config, autoPush } = await api.storage.local.get(["config", "autoPush"]);
+  const { config, autoPush, statements } = await api.storage.local.get(["config", "autoPush", "statements"]);
   if (!config || autoPush === false) return;
-  await pushSolutions(client(config), config, items, {
+  await pushSolutions(client(config), { ...config, statements: statements === true }, items, {
     load,
     onProgress: (_i, _n, s) => record(`Pushed ${s.number}. ${s.title} (${s.lang})`),
   });
