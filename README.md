@@ -1,6 +1,8 @@
-# BackupLeet
-
-Back up your accepted LeetCode solutions to your own GitHub repository. Export your whole history once, then let new accepted submissions push themselves.
+<div align="center">
+  <img src="icons/1024.png" alt="BackupLeet icon" width="96" height="96" />
+  <h1>BackupLeet</h1>
+  <p>Back up your accepted LeetCode solutions to your own GitHub repository. Export your whole history once, then let new accepted submissions push themselves.</p>
+</div>
 
 - Commits dated when you solved each problem
 - Auto-push when a submission is accepted
