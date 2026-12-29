@@ -33,3 +33,12 @@ Open `chrome://extensions`, turn on Developer mode, click **Load unpacked**, pic
 
 ## Tests
 `npm test`
+
+## Disclaimer
+This project is not affiliated with, endorsed by or sponsored by GitHub or LeetCode.
+It was developed for personal use and is shared for the community.
+All LeetCode questions and problem statements belong to LeetCode. The MIT license covers only
+this extension's code, not any LeetCode content.
+
+## License
+[MIT](LICENSE)
