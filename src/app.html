@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>BackupLeet</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; }
+  label { display: block; margin: .6rem 0; }
+  input:not([type=checkbox]) { display: block; width: 100%; box-sizing: border-box; padding: .4rem; }
+  button { padding: .4rem .9rem; margin-right: .5rem; }
+  #status { white-space: pre-wrap; font-weight: 600; }
+  progress { width: 100%; }
+</style>
+<h1>BackupLeet</h1>
+<h2>1. Connect GitHub</h2>
+<p>Create a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank">fine-grained token</a>
+limited to one repository, with <b>Contents: Read and write</b>. A private repository is recommended.</p>
+<form id="settings">
+  <label>Repository (owner/name)<input name="repo" required pattern="[\w.\-]+/[\w.\-]+"></label>
+  <label>Token<input name="token" type="password" required></label>
+  <label>Commit email (optional, must be verified on your GitHub account)<input name="email" type="email"></label>
+  <button>Save and test</button>
+</form>
+<h2>2. Export your history</h2>
+<p>Sign in at leetcode.com first. Keep this tab and a LeetCode tab open until it finishes.</p>
+<label><input type="checkbox" id="latestOnly"> Only the latest solution per problem and language (faster)</label>
+<button id="export">Export to GitHub</button>
+<button id="pause" hidden>Pause</button>
+<h2>3. Auto-push</h2>
+<label><input type="checkbox" id="auto" checked> Push new accepted submissions</label>
+<p id="status" role="status"></p>
+<progress id="bar" hidden></progress>
+<h2>Recent activity</h2>
+<ul id="history"></ul>
+<script type="module" src="app.js"></script>
