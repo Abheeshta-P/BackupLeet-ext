@@ -2,6 +2,11 @@
   <img src="icons/1024.png" alt="BackupLeet icon" width="96" height="96" />
   <h1>BackupLeet</h1>
   <p>Back up your accepted LeetCode solutions to your own GitHub repository. Export your whole history once, then let new accepted submissions push themselves.</p>
+  <p>
+    <a href="https://addons.mozilla.org/en-US/firefox/addon/backupleet/"><img alt="Get BackupLeet for Firefox" src="https://img.shields.io/badge/Firefox-Get%20the%20add--on-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white" /></a>
+    <a href="#chrome--edge--brave"><img alt="Install on Chrome, Edge or Brave" src="https://img.shields.io/badge/Chrome%20%7C%20Edge%20%7C%20Brave-Load%20unpacked-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" /></a>
+  </p>
+  <p><a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-green" /></a></p>
 </div>
 
 - Commits dated when you solved each problem
@@ -12,41 +17,33 @@
 
 Works on Firefox 140+, Chrome, Edge and Brave.
 
-## 1. Get the code
-You don't need to fork it. Pick one:
+## 1. Install
 
-- **Download:** click the green **Code** button, then **Download ZIP**, and unzip it.
-- **Clone:** `git clone https://github.com/Abheeshta-P/BackupLeet-ext.git`
+### Firefox
+[Install BackupLeet from Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/backupleet/), then continue to step 2.
 
-There is nothing to build or install. Keep the folder, because the browser loads the extension from it.
-Fork only if you want to change the code. If BackupLeet helps you, a **star** is appreciated.
+### Chrome / Edge / Brave
+1. Get the code: click the green **Code** button, then **Download ZIP** and unzip it, or run
+   `git clone https://github.com/Abheeshta-P/BackupLeet-ext.git`
+2. Open `chrome://extensions` (`edge://extensions` or `brave://extensions`).
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and select the folder that contains `manifest.json`.
 
-## 2. Load it in your browser
-**Firefox**
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on** and pick `manifest.json` from the folder.
+There is nothing to build. Keep the folder, because the browser loads the extension from it.
 
-Firefox removes temporary add-ons when it restarts. To keep it installed, zip the files *inside*
-the folder, upload that to [addons.mozilla.org](https://addons.mozilla.org/developers/) as an
-**unlisted** add-on, and install the signed file you get back.
-
-**Chrome / Edge / Brave**
-1. Open `chrome://extensions` (`edge://extensions` or `brave://extensions`).
-2. Turn on **Developer mode**.
-3. Click **Load unpacked** and select the folder that contains `manifest.json`.
-
-## 3. Set up GitHub
+## 2. Set up GitHub
 1. Create a **new** repository for your solutions, separate from this one. Private is recommended.
 2. [Create a fine-grained token](https://github.com/settings/personal-access-tokens/new):
    - **Repository access:** only your solutions repository
    - **Permissions:** Contents, read and write
    - Set an expiry date
 
-## 4. Export
+## 3. Export
 1. Sign in at [leetcode.com](https://leetcode.com).
 2. The BackupLeet settings tab opens when you install it. You can reopen it from the toolbar icon.
 3. Enter the repository as `owner/name` and the token, then click **Save and test**.
-4. Click **Export to GitHub**. Keep the settings tab and a LeetCode tab open until it finishes.
+4. Tick **Include problem statements** if you want them.
+5. Click **Export to GitHub**. Keep the settings tab and a LeetCode tab open until it finishes.
 
 After one completed export, new accepted submissions are pushed automatically.
 
@@ -63,11 +60,14 @@ After one completed export, new accepted submissions are pushed automatically.
 
 ## Screenshots
 
-| Connect GitHub | Export History and Auto-push |
+| Connect GitHub | Export history and auto-push |
 | :---: | :---: |
 | <img alt="BackupLeet settings page for connecting a GitHub repository" src="https://github.com/user-attachments/assets/9740a16d-4d6f-4ce5-9cb4-d668df92dcc0" /> | <img alt="BackupLeet export finished, with recent auto-push activity" src="https://github.com/user-attachments/assets/b2dca31e-f505-465d-b6ee-09ffec9ac05e" /> |
 | Use a token limited to one repository | New accepted submissions are pushed automatically |
 
+
+## Support
+If BackupLeet helps you, a **star** is appreciated. Found a bug? [Open an issue](https://github.com/Abheeshta-P/BackupLeet-ext/issues).
 
 ## Development
 Run the tests with `npm test`. They need Node.js and use a fake GitHub.
